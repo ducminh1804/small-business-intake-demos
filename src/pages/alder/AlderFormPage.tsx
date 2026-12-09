@@ -36,6 +36,7 @@ import {
   isValidEmail,
   isValidPhone,
 } from '../../utils/validation';
+import { DateField } from '../../components/DateField';
 import '../../styles/alder.css';
 
 interface AlderFormState {
@@ -329,15 +330,14 @@ export function AlderFormPage() {
                     <label htmlFor="aw-preferredDate" className="aw-label">
                       Preferred date <span className="aw-required">*</span>
                     </label>
-                    <input
+                    <DateField
                       id="aw-preferredDate"
-                      type="date"
-                      className="aw-input tabular-nums"
+                      className="aw-input"
                       min={getOffsetDateISO(0)}
                       value={form.preferredDate}
-                      aria-invalid={Boolean(errors.preferredDate)}
-                      aria-describedby={errors.preferredDate ? 'aw-date-err' : undefined}
-                      onChange={(e) => updateField('preferredDate', e.target.value)}
+                      invalid={Boolean(errors.preferredDate)}
+                      describedBy={errors.preferredDate ? 'aw-date-err' : undefined}
+                      onChange={(iso) => updateField('preferredDate', iso)}
                     />
                     {errors.preferredDate && (
                       <span id="aw-date-err" className="aw-error">

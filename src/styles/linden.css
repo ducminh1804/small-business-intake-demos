@@ -410,13 +410,15 @@
 }
 
 .lc-input:focus-visible,
-.lc-textarea:focus-visible {
+.lc-textarea:focus-visible,
+.lc-input:has(.date-field__native:focus-visible) {
   outline: 2px solid var(--lc-focus);
   outline-offset: 1px;
   border-color: var(--lc-accent);
 }
 
 .lc-input[aria-invalid='true'],
+.lc-input[data-invalid='true'],
 .lc-textarea[aria-invalid='true'] {
   border-color: var(--lc-error);
   background-color: var(--lc-error-soft);

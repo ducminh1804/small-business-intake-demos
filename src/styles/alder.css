@@ -442,13 +442,15 @@
 
 .aw-input:focus-visible,
 .aw-select:focus-visible,
-.aw-textarea:focus-visible {
+.aw-textarea:focus-visible,
+.aw-input:has(.date-field__native:focus-visible) {
   outline: 2px solid var(--aw-focus);
   outline-offset: 1px;
   border-color: var(--aw-accent);
 }
 
 .aw-input[aria-invalid='true'],
+.aw-input[data-invalid='true'],
 .aw-select[aria-invalid='true'],
 .aw-textarea[aria-invalid='true'] {
   border-color: var(--aw-error);

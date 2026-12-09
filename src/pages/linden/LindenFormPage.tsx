@@ -31,6 +31,7 @@ import {
   isValidEmail,
   isValidPhone,
 } from '../../utils/validation';
+import { DateField } from '../../components/DateField';
 import '../../styles/linden.css';
 
 interface LindenFormState {
@@ -277,15 +278,14 @@ export function LindenFormPage() {
                 <label htmlFor="lc-appointmentDate" className="lc-label">
                   Preferred date
                 </label>
-                <input
+                <DateField
                   id="lc-appointmentDate"
-                  type="date"
                   min={getOffsetDateISO(0)}
-                  className="lc-input tabular-nums"
+                  className="lc-input"
                   value={form.appointmentDate}
-                  aria-invalid={Boolean(errors.appointmentDate)}
-                  aria-describedby={errors.appointmentDate ? 'lc-date-err' : undefined}
-                  onChange={(e) => updateField('appointmentDate', e.target.value)}
+                  invalid={Boolean(errors.appointmentDate)}
+                  describedBy={errors.appointmentDate ? 'lc-date-err' : undefined}
+                  onChange={(iso) => updateField('appointmentDate', iso)}
                 />
                 {errors.appointmentDate && (
                   <span id="lc-date-err" className="lc-error">
